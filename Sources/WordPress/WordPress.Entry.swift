@@ -17,6 +17,10 @@ extension WordPress {
         @Named("date_gmt") public var published: ISO.`8601`.DateTime?
         public var excerpt: WordPress.Rendered
         public var content: WordPress.Rendered?
+        public var slug: String?
+        public var categories: [Cardinal]?
+        @Named("featured_media") public var featured: Cardinal?
+        @Named("_embedded") public var embedded: WordPress.Entry.Embedded?
 
         public init(
             id: Cardinal,
@@ -25,7 +29,11 @@ extension WordPress {
             modified: ISO.`8601`.DateTime,
             published: ISO.`8601`.DateTime? = nil,
             excerpt: WordPress.Rendered,
-            content: WordPress.Rendered? = nil
+            content: WordPress.Rendered? = nil,
+            slug: String? = nil,
+            categories: [Cardinal]? = nil,
+            featured: Cardinal? = nil,
+            embedded: WordPress.Entry.Embedded? = nil
         ) {
             self.id = id
             self.link = link
@@ -34,6 +42,23 @@ extension WordPress {
             self.published = published
             self.excerpt = excerpt
             self.content = content
+            self.slug = slug
+            self.categories = categories
+            self.featured = featured
+            self.embedded = embedded
+        }
+    }
+}
+
+extension WordPress.Entry {
+    public var image: WordPress.Image? {
+        guard let media = embedded?.media?.first, let source = media.source else { return nil }
+        return WordPress.Image(source: source, alternative: media.alternative)
+    }
+
+    public var named: [WordPress.Category] {
+        (embedded?.terms ?? []).joined().filter { $0.taxonomy == "category" }.map {
+            WordPress.Category(id: $0.id, name: $0.name)
         }
     }
 }

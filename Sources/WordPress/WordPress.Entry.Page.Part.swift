@@ -25,10 +25,13 @@ extension WordPress.Entry.Page.Part: Coding {
             HTTP.Segment.Value<WordPress.Entry.Kind>()
             HTTP.Query.Field<WordPress.Entry.Page.Number>("page")
             HTTP.Query.Field<WordPress.Entry.Page.Size>("per_page")
+            HTTP.Query.Field<Bool>("_embed", default: false)
         }
         .map(
-            to: { parts in WordPress.Entry.Page(kind: parts.first.first, number: parts.first.second, size: parts.second) },
-            from: { page in Pair(Pair(page.kind, page.number), page.size) }
+            to: { parts in
+                WordPress.Entry.Page(kind: parts.first.first.first, number: parts.first.first.second, size: parts.first.second, embeds: parts.second)
+            },
+            from: { page in Pair(Pair(Pair(page.kind, page.number), page.size), page.embeds) }
         )
     }
 }

@@ -128,6 +128,57 @@ extension WordPress.API.Test.Unit {
     }
 
     @Test
+    func `an entry with embedded resources gives its slug, category ids and names, and featured image`() async throws {
+        let body = #"""
+            [{"id":5,"modified_gmt":"2026-12-17T17:57:15","slug":"a-day-out","link":"https://example.org/a-day-out/",
+              "title":{"rendered":"A day out"},"excerpt":{"rendered":""},"categories":[3,4],"featured_media":9,
+              "_embedded":{
+                "wp:featuredmedia":[{"id":9,"source_url":"https://example.org/lake.jpg","alt_text":"A lake at dawn"}],
+                "wp:term":[[{"id":3,"name":"Walks","taxonomy":"category"},{"id":4,"name":"Lakes","taxonomy":"category"}],[{"id":8,"name":"dawn","taxonomy":"post_tag"}]]
+              }}]
+            """#
+        let wordpress = WordPress.API(sending: { _ in Self.response(body, total: "1", pages: "1") })
+
+        let entry = try #require(try await wordpress.entries(.init(kind: .posts, embeds: true)).entries.first)
+
+        #expect(entry.slug == "a-day-out")
+        #expect(entry.categories == [3, 4])
+        #expect(entry.featured == 9)
+        #expect(entry.image == WordPress.Image(source: try IETF.RFC.`3986`.URI("https://example.org/lake.jpg"), alternative: "A lake at dawn"))
+        #expect(entry.named == [WordPress.Category(id: 3, name: "Walks"), WordPress.Category(id: 4, name: "Lakes")])
+    }
+
+    @Test
+    func `an entry without embedded resources, or of a type without categories and media, gives none of them`() async throws {
+        let list = try await WordPress.API(sending: { _ in Self.response(Self.fixture, total: "2", pages: "1") }).entries(.init(kind: .posts))
+        let first = try #require(list.entries.first)
+        let last = try #require(list.entries.last)
+        #expect(first.slug == "a-first-walk")
+        #expect(first.categories == [3, 4])
+        #expect(first.image == nil)
+        #expect(first.named.isEmpty)
+        #expect(last.categories == nil)
+        #expect(last.featured == nil)
+
+        let body =
+            #"[{"id":3,"modified_gmt":"2026-12-17T17:57:15","link":"https://example.org/i/three/","title":{"rendered":"Three"},"excerpt":{"rendered":""},"featured_media":0,"_embedded":{"wp:featuredmedia":[{"code":"rest_post_invalid_id"}]}}]"#
+        let bare = try await WordPress.API(sending: { _ in Self.response(body, total: "1", pages: "1") }).entries(.init(kind: .posts, embeds: true))
+        #expect(bare.entries.first?.image == nil)
+        #expect(bare.entries.first?.slug == nil)
+        #expect(bare.entries.first?.named.isEmpty == true)
+    }
+
+    @Test
+    func `a page that embeds asks with the embed parameter, and the router reads it back`() throws {
+        let page = WordPress.Entry.Page(kind: .posts, embeds: true)
+        let request = try WordPress.API.router.request(for: .entries(page))
+
+        #expect(request.target.reference == "/wp-json/wp/v2/posts?page=1&per_page=100&_embed=true")
+        #expect(try WordPress.API.Laws.reads(.entries(page)))
+        #expect(WordPress.Entry.List(entries: [], total: 3, pages: 2).next(after: page)?.embeds == true)
+    }
+
+    @Test
     func `more pages are left while the page is before the count of pages`() throws {
         let size = try #require(WordPress.Entry.Page.Size(rawValue: 2))
         let first = WordPress.Entry.Page(kind: .posts, size: size)
