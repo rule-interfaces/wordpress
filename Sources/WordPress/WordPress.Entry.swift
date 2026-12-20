@@ -14,6 +14,7 @@ extension WordPress {
         public var link: IETF.RFC.`3986`.URI
         public var title: WordPress.Rendered
         @Named("modified_gmt") public var modified: ISO.`8601`.DateTime
+        @Named("date_gmt") public var published: ISO.`8601`.DateTime?
         public var excerpt: WordPress.Rendered
         public var content: WordPress.Rendered?
 
@@ -22,6 +23,7 @@ extension WordPress {
             link: IETF.RFC.`3986`.URI,
             title: WordPress.Rendered,
             modified: ISO.`8601`.DateTime,
+            published: ISO.`8601`.DateTime? = nil,
             excerpt: WordPress.Rendered,
             content: WordPress.Rendered? = nil
         ) {
@@ -29,6 +31,7 @@ extension WordPress {
             self.link = link
             self.title = title
             self.modified = modified
+            self.published = published
             self.excerpt = excerpt
             self.content = content
         }

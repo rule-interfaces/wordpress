@@ -112,6 +112,7 @@ extension WordPress.API.Test.Unit {
         #expect(first.excerpt.html == "<p>We walked.</p>\n")
         #expect(first.content?.html == "<p>We walked to the lake.</p>\n")
         #expect(first.modified == (try ISO.`8601`.DateTime(year: 2026, month: 12, day: 18, hour: 8, minute: 1, second: 2)))
+        #expect(first.published == (try ISO.`8601`.DateTime(year: 2026, month: 12, day: 17, hour: 17, minute: 57, second: 15)))
         #expect(list.entries.last?.title.html == "Rain &amp; tea")
         #expect(list.next(after: .init(kind: .posts)) == nil)
     }
