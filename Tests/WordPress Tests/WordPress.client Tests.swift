@@ -22,7 +22,9 @@
     extension WordPress.Entry.Page.Test.Integration {
         @Test
         func `the client asks the given site's origin for JSON, and the router reads the request back as the same page`() async throws {
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let asked = Mutex<[HTTP.Router.Request]>([])
+            // SAFETY: a Mutex, not an actor: it guards only short appends and reads of this record, none across an await; no atomic holds a collection.
             let received = Mutex<[WordPress.Entry.Page]>([])
             let fake = WordPress.API(entries: { input in
                 received.withLock { $0.append(input.page) }
