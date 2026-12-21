@@ -14,10 +14,12 @@ let package = Package(
     products: [
         .library(name: "WordPress", targets: ["WordPress"]),
         .library(name: "WordPress HTTP Client", targets: ["WordPress HTTP Client"]),
+        .library(name: "WordPress Elementor", targets: ["WordPress Elementor"]),
         .library(name: "WordPress Test Support", targets: ["WordPress Test Support"]),
     ],
     traits: [
-        .trait(name: "HTTPClient", description: "WordPress HTTP Client: a site's origin over http-client")
+        .trait(name: "HTTPClient", description: "WordPress HTTP Client: a site's origin over http-client"),
+        .trait(name: "Elementor", description: "WordPress Elementor: the widgets of a page built with Elementor, over whatwg-html"),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
@@ -36,6 +38,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-9110", branch: "main"),
+        .package(url: "https://github.com/rule-codes/whatwg-html", branch: "main"),
     ],
     targets: [
         .target(
@@ -73,6 +76,15 @@ let package = Package(
             ]
         ),
         .target(
+            name: "WordPress Elementor",
+            dependencies: [
+                .target(name: "WordPress"),
+                .product(name: "JSON", package: "json", condition: .when(traits: ["Elementor"])),
+                .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["Elementor"])),
+                .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["Elementor"])),
+            ]
+        ),
+        .target(
             name: "WordPress Test Support",
             dependencies: [
                 .target(name: "WordPress")
@@ -98,6 +110,14 @@ let package = Package(
                 .product(name: "ISO 8601", package: "iso-8601"),
                 .product(name: "IETF RFC 3986", package: "ietf-rfc-3986"),
                 .product(name: "IETF RFC 9110", package: "ietf-rfc-9110"),
+            ]
+        ),
+        .testTarget(
+            name: "WordPress Elementor Tests",
+            dependencies: [
+                .target(name: "WordPress"),
+                .target(name: "WordPress Elementor"),
+                .product(name: "JSON", package: "json"),
             ]
         ),
     ],
