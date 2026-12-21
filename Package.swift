@@ -84,6 +84,7 @@ let package = Package(
                 .target(name: "WordPress"),
                 .target(name: "WordPress HTTP Client"),
                 .target(name: "WordPress Test Support"),
+                .product(name: "JSON", package: "json"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
