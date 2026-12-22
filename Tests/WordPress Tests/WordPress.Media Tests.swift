@@ -21,6 +21,14 @@ struct `WordPress.Media Tests` {
         #expect(try WordPress.Media(json: file).details == WordPress.Media.Details())
     }
 
+    @Test func `a drawing gives the lengths of its sizes as text, or none`() throws {
+        let json = try JSON.parse(#"{"width":"150","height":false,"source_url":"https://example.org/a.svg"}"#)
+        let size = try WordPress.Media.Size(json: json)
+        #expect(size.width == 150)
+        #expect(size.height == nil)
+        #expect(try WordPress.Media.Size(json: size.json) == size)
+    }
+
     @Test func `a term is read with its parent, and one of a flat taxonomy without`() throws {
         let region = try JSON.parse(
             #"{"id":101,"count":1,"description":"","link":"https://example.org/bestemming/alpen/","name":"Alpen","slug":"alpen","taxonomy":"travel_locations","parent":98,"meta":[]}"#
