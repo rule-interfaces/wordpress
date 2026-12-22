@@ -11,7 +11,7 @@
             <div data-elementor-type="wp-page"><div class="e-con">
             <div data-id="b" data-widget_type="text-editor.default"><style>.x{}</style><p>Fiets <a href="/mee?a=1&amp;b=2">mee</a> &amp; geniet<br>samen</div>
             <div data-id="c" data-settings="{&quot;youtube_url&quot;:&quot;https://example.org/v&quot;}" data-widget_type="video.default"><svg/></div>
-            <div data-id="d" data-widget_type="archive-posts.archive_custom"><div data-elementor-type="loop"><div data-id="e" data-widget_type="image.default"><img src="/foto.jpg"></div>los</div></div>
+            <div class="elementor-hidden-desktop"><div class="elementor-hidden-tablet" data-id="d" data-widget_type="archive-posts.archive_custom"><div data-elementor-type="loop" class="post-5 type-trips"><div data-id="e" data-widget_type="image.default"><img src="/foto.jpg"></div>los</div></div></div>
             <div data-id="f" data-widget_type="testimonial-carousel.default">
             <div class="elementor-testimonial"><div class="elementor-testimonial__text"> Heel   mooi. </div>
             <div class="elementor-testimonial__image"><img src="/an.jpg"></div>
@@ -29,6 +29,8 @@
             #expect(widgets[1].content.html == "<p>Fiets <a href=\"/mee?a=1&amp;b=2\">mee</a> &amp; geniet<br>samen")
             #expect(widgets[2].settings["youtube_url"] == "https://example.org/v")
             #expect(widgets[3].content.text.isEmpty)
+            #expect(widgets[3].cards == ["trips"])
+            #expect(widgets.map(\.hidden) == [[], [], [], [.desktop, .tablet], [.desktop, .tablet], []])
             #expect(widgets[4].content.first("src", of: "img") == "/foto.jpg")
         }
 

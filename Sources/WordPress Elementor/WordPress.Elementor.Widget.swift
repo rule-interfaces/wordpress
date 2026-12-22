@@ -10,13 +10,17 @@
             public let type: String
             public let document: String
             public let settings: JSON
+            public let hidden: Set<WordPress.Elementor.Screen>
+            public var cards: Set<String>
             public var content: Fragment
 
-            public init(id: String, type: String, document: String, settings: JSON = .null, content: Fragment = Fragment()) {
+            public init(id: String, type: String, document: String, settings: JSON = .null, hidden: Set<WordPress.Elementor.Screen> = [], cards: Set<String> = [], content: Fragment = Fragment()) {
                 self.id = id
                 self.type = type
                 self.document = document
                 self.settings = settings
+                self.hidden = hidden
+                self.cards = cards
                 self.content = content
             }
         }
@@ -44,9 +48,14 @@
                     }
                     let element = Element(tag, in: open.last, next: widgets.count)
                     if let widget = element.widget, widget == widgets.count {
-                        widgets.append(Self(tag, document: element.document))
+                        widgets.append(Self(tag, document: element.document, hidden: element.hidden))
                     } else if let widget = element.widget {
                         widgets[widget].content.tokens.append(token)
+                    }
+                    if let holder = element.holder {
+                        for name in WordPress.Elementor.Fragment.names(of: tag) where name.hasPrefix("type-") {
+                            widgets[holder].cards.insert(String(name.dropFirst("type-".count)))
+                        }
                     }
                     if !WordPress.Elementor.Fragment.void(tag) { open.append(element) }
 
@@ -63,7 +72,7 @@
             return widgets
         }
 
-        init(_ tag: WHATWG.HTML.Token.Tag, document: String) {
+        init(_ tag: WHATWG.HTML.Token.Tag, document: String, hidden: Set<WordPress.Elementor.Screen>) {
             let settings: JSON
             do throws(JSON.Error) {
                 settings = try JSON.parse(tag[attribute: "data-settings"] ?? "null")
@@ -75,7 +84,8 @@
                 id: tag[attribute: "data-id"] ?? "",
                 type: String(type.split(separator: ".", omittingEmptySubsequences: false).first ?? ""),
                 document: document,
-                settings: settings
+                settings: settings,
+                hidden: hidden
             )
         }
     }
