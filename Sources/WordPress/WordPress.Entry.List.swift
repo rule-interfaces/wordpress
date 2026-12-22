@@ -1,7 +1,7 @@
 public import Cardinal
 
 extension WordPress.Entry {
-    @frozen public struct List: Hashable, Sendable {
+    @frozen public struct List: Hashable {
         public var entries: [WordPress.Entry]
         public var total: Cardinal?
         public var pages: Cardinal?

@@ -1,7 +1,7 @@
 import Cardinal
 
 extension WordPress.Entry.Page {
-    @frozen public struct Number: Hashable, Comparable, Sendable {
+    @frozen public struct Number: Hashable, Comparable {
         public let rawValue: UInt
 
         public init?(rawValue: UInt) {

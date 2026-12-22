@@ -7,7 +7,7 @@ public import JSON_Macros
 
 extension WordPress.Entry.Embedded {
     @Coded(nulls: .omitted)
-    @frozen public struct Term: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Term: JSON.Coded, Hashable {
         public var id: Cardinal
         public var name: String
         public var taxonomy: String?

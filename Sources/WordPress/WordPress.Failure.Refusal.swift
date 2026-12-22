@@ -4,7 +4,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension WordPress.Failure {
-    @frozen public struct Refusal: Sendable {
+    @frozen public struct Refusal {
         public init() {}
     }
 }
@@ -28,3 +28,6 @@ extension WordPress.Failure.Refusal: Coding {
         buffer.content = nil
     }
 }
+
+extension WordPress.Failure.Refusal: Swift.Equatable {}
+extension WordPress.Failure.Refusal: Swift.Hashable {}

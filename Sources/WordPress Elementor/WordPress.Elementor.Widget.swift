@@ -47,8 +47,8 @@
                         continue
                     }
                     let element = Element(tag, in: open.last, next: widgets.count)
-                    if let widget = element.widget, widget == widgets.count {
-                        widgets.append(Self(tag, document: element.document, hidden: element.hidden))
+                    if let widget = element.widget, widget == widgets.count, let type = tag[attribute: "data-widget_type"] {
+                        widgets.append(Self(tag, type: type, document: element.document, hidden: element.hidden))
                     } else if let widget = element.widget {
                         widgets[widget].content.tokens.append(token)
                     }
@@ -72,17 +72,16 @@
             return widgets
         }
 
-        init(_ tag: WHATWG.HTML.Token.Tag, document: String, hidden: Set<WordPress.Elementor.Screen>) {
+        init(_ tag: WHATWG.HTML.Token.Tag, type: String, document: String, hidden: Set<WordPress.Elementor.Screen>) {
             let settings: JSON
             do throws(JSON.Error) {
                 settings = try JSON.parse(tag[attribute: "data-settings"] ?? "null")
             } catch {
                 settings = .null
             }
-            let type = tag[attribute: "data-widget_type"] ?? ""
             self.init(
                 id: tag[attribute: "data-id"] ?? "",
-                type: String(type.split(separator: ".", omittingEmptySubsequences: false).first ?? ""),
+                type: String(type.prefix { $0 != "." }),
                 document: document,
                 settings: settings,
                 hidden: hidden

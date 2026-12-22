@@ -34,6 +34,13 @@
             #expect(widgets[4].content.first("src", of: "img") == "/foto.jpg")
         }
 
+        @Test func `a widget outside every document, without an id, has neither`() {
+            let widgets = WordPress.Elementor.Widget.all(in: #"<div data-widget_type="heading.default"><h2>Menu</h2></div>"#)
+            #expect(widgets.map(\.id) == [""])
+            #expect(widgets.map(\.document) == [""])
+            #expect(widgets.map(\.type) == ["heading"])
+        }
+
         @Test func `a carousel gives its testimonials, a photo only where it has one`() throws {
             let carousel = try #require(WordPress.Elementor.Widget.all(in: Self.page).last)
             #expect(

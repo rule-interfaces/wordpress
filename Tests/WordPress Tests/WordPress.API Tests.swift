@@ -95,6 +95,7 @@ extension WordPress.API.Test.Unit {
         #expect(WordPress.Entry.Page.Size(rawValue: 0) == nil)
         #expect(WordPress.Entry.Page.Size(rawValue: 101) == nil)
         #expect(WordPress.Entry.Page.Number(rawValue: 0) == nil)
+        #expect(WordPress.Entry.Page.Number.first < WordPress.Entry.Page.Number.first.successor)
     }
 
     @Test
@@ -197,6 +198,14 @@ extension WordPress.API.Test.Unit {
         let wordpress = WordPress.API(sending: { _ in HTTP.Router.Response(status: .badRequest) })
 
         await #expect(throws: WordPress.Failure.refused(.badRequest)) { try await wordpress.entries(.init(kind: .posts)) }
+    }
+
+    @Test
+    func `an origin that does not answer is unreachable`() async {
+        struct Offline: Swift.Error {}
+        let wordpress = WordPress.API(sending: { _ in throw Offline() })
+
+        await #expect(throws: WordPress.Failure.unreachable) { try await wordpress.entries(.init(kind: .posts)) }
     }
 
     @Test

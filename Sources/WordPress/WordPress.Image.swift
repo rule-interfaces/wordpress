@@ -1,7 +1,7 @@
 public import IETF_RFC_3986
 
 extension WordPress {
-    @frozen public struct Image: Hashable, Sendable {
+    @frozen public struct Image: Hashable {
         public var source: IETF.RFC.`3986`.URI
         public var alternative: String?
 

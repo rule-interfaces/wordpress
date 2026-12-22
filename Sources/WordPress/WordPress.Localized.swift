@@ -1,7 +1,7 @@
 public import JSON
 
 extension WordPress {
-    @frozen public struct Localized: Hashable, Sendable {
+    @frozen public struct Localized: Hashable {
         public let name: String
         public let value: JSON
 

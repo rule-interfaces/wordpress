@@ -5,7 +5,7 @@ public import JSON_Macros
 
 extension WordPress.Media {
     @Coded(nulls: .omitted)
-    @frozen public struct Details: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Details: JSON.Coded, Hashable {
         public var width: Cardinal?
         public var height: Cardinal?
         public var sizes: [String: WordPress.Media.Size]?

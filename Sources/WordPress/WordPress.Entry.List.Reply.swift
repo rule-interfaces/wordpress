@@ -8,7 +8,7 @@ public import IETF_RFC_9110
 import JSON
 
 extension WordPress.Entry.List {
-    @frozen public struct Reply: Sendable {
+    @frozen public struct Reply {
         public init() {}
     }
 }
@@ -49,3 +49,6 @@ extension WordPress.Entry.List.Reply {
         .init(name)
     }
 }
+
+extension WordPress.Entry.List.Reply: Swift.Equatable {}
+extension WordPress.Entry.List.Reply: Swift.Hashable {}

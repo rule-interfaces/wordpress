@@ -7,7 +7,7 @@ public import JSON_Macros
 
 extension WordPress.Entry.Embedded {
     @Coded(nulls: .omitted)
-    @frozen public struct Media: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Media: JSON.Coded, Hashable {
         @Named("source_url") public var source: IETF.RFC.`3986`.URI?
         @Named("alt_text") public var alternative: String?
 

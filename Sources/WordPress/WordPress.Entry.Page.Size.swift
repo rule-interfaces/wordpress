@@ -1,5 +1,5 @@
 extension WordPress.Entry.Page {
-    @frozen public struct Size: Hashable, Sendable {
+    @frozen public struct Size: Hashable {
         public let rawValue: UInt
 
         public init?(rawValue: UInt) {

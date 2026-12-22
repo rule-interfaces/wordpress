@@ -1,7 +1,7 @@
 public import Cardinal
 
 extension WordPress {
-    @frozen public struct Category: Hashable, Sendable {
+    @frozen public struct Category: Hashable {
         public var id: Cardinal
         public var name: String
 

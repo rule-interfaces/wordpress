@@ -3,7 +3,7 @@ public import Coder
 public import JSON
 
 extension WordPress.Media {
-    @frozen public struct Size: Hashable, Sendable {
+    @frozen public struct Size: Hashable {
         public var width: Cardinal?
         public var height: Cardinal?
         public var source: WordPress.Address

@@ -32,4 +32,12 @@ extension WordPress.Localized.Test.Unit {
             """
         #expect(WordPress.Localized.all(in: script).map(\.name) == ["first", "second"])
     }
+
+    @Test func `a localized name is a script identifier, and a line with another name is passed over`() {
+        let script = """
+            var $example_1 = 1;
+            var a.b = 2;
+            """
+        #expect(WordPress.Localized.all(in: script).map(\.name) == ["$example_1"])
+    }
 }

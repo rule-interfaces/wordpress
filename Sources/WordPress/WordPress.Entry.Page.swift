@@ -1,5 +1,5 @@
 extension WordPress.Entry {
-    @frozen public struct Page: Hashable, Sendable {
+    @frozen public struct Page: Hashable {
         public let kind: WordPress.Entry.Kind
         public let number: WordPress.Entry.Page.Number
         public let size: WordPress.Entry.Page.Size

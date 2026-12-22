@@ -5,7 +5,7 @@ public import JSON_Macros
 
 extension WordPress {
     @Coded(nulls: .omitted)
-    @frozen public struct Media: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Media: JSON.Coded, Hashable {
         public var id: Cardinal
         @Named("source_url") public var source: WordPress.Address
         @Named("mime_type") public var type: String

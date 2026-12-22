@@ -4,7 +4,7 @@ public import HTTP_Router
 public import IETF_RFC_9110
 
 extension WordPress.Entry.Page {
-    @frozen public struct Part: Sendable {
+    @frozen public struct Part {
         public init() {}
     }
 }
@@ -35,3 +35,6 @@ extension WordPress.Entry.Page.Part: Coding {
         )
     }
 }
+
+extension WordPress.Entry.Page.Part: Swift.Equatable {}
+extension WordPress.Entry.Page.Part: Swift.Hashable {}

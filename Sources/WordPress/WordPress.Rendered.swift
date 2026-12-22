@@ -4,7 +4,7 @@ public import JSON_Macros
 
 extension WordPress {
     @Coded
-    @frozen public struct Rendered: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Rendered: JSON.Coded, Hashable {
         @Named("rendered") public var html: String
 
         public init(html: String) {

@@ -3,7 +3,7 @@ public import IETF_RFC_3986
 public import JSON
 
 extension WordPress {
-    @frozen public struct Address: Hashable, Sendable {
+    @frozen public struct Address: Hashable {
         public let uri: IETF.RFC.`3986`.URI
 
         public init(_ uri: IETF.RFC.`3986`.URI) {

@@ -9,7 +9,7 @@ public import JSON_Macros
 
 extension WordPress {
     @Coded(nulls: .omitted)
-    @frozen public struct Entry: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Entry: JSON.Coded, Hashable {
         public var id: Cardinal
         public var link: IETF.RFC.`3986`.URI
         public var title: WordPress.Rendered

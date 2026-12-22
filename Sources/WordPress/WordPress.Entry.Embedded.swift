@@ -7,7 +7,7 @@ public import JSON_Macros
 
 extension WordPress.Entry {
     @Coded(nulls: .omitted)
-    @frozen public struct Embedded: JSON.Coded, Hashable, Sendable {
+    @frozen public struct Embedded: JSON.Coded, Hashable {
         @Named("wp:featuredmedia") public var media: [WordPress.Entry.Embedded.Media]?
         @Named("wp:term") public var terms: [[WordPress.Entry.Embedded.Term]]?
 

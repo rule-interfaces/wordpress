@@ -50,7 +50,7 @@
             var open: (tag: String, depth: Int, tokens: [WHATWG.HTML.Token])?
             for token in tokens {
                 guard let element = open else {
-                    if case .start(let tag) = token, Self.names(of: tag).contains(name[...]), !Self.void(tag) { open = (tag.name, 0, []) }
+                    if case .start(let tag) = token, Self.names(of: tag).contains(Substring(name)), !Self.void(tag) { open = (tag.name, 0, []) }
                     continue
                 }
                 if case .end(let tag) = token, tag.name == element.tag {

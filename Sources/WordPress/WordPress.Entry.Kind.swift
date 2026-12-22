@@ -1,5 +1,5 @@
 extension WordPress.Entry {
-    @frozen public struct Kind: Hashable, Sendable {
+    @frozen public struct Kind: Hashable {
         public let rawValue: String
 
         public init?(rawValue: String) {
