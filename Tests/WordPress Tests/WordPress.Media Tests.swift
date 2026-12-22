@@ -17,15 +17,16 @@ struct `WordPress.Media Tests` {
         let read = try WordPress.Media(json: image)
         #expect(read.details.width == 2048)
         #expect(read.details.sizes?["medium"]?.width == 300)
-        #expect(read.details.sizes?["medium"]?.source.value == "https://example.org/b.jpg")
+        #expect(read.details.sizes?["medium"]?.source.uri.value == "https://example.org/b.jpg")
         #expect(try WordPress.Media(json: file).details == WordPress.Media.Details())
     }
 
-    @Test func `a drawing gives the lengths of its sizes as text, or none`() throws {
-        let json = try JSON.parse(#"{"width":"150","height":false,"source_url":"https://example.org/a.svg"}"#)
+    @Test func `a drawing gives the lengths of its sizes as text or none, and its address in any script`() throws {
+        let json = try JSON.parse(#"{"width":"150","height":false,"source_url":"https://example.org/van–zee.svg"}"#)
         let size = try WordPress.Media.Size(json: json)
         #expect(size.width == 150)
         #expect(size.height == nil)
+        #expect(size.source.uri.value == "https://example.org/van%E2%80%93zee.svg")
         #expect(try WordPress.Media.Size(json: size.json) == size)
     }
 

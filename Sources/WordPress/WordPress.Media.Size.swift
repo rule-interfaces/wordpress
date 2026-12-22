@@ -1,16 +1,14 @@
 public import Cardinal
 public import Coder
-public import IETF_RFC_3986
 public import JSON
-public import JSON_IETF_RFC_3986
 
 extension WordPress.Media {
     @frozen public struct Size: Hashable, Sendable {
         public var width: Cardinal?
         public var height: Cardinal?
-        public var source: IETF.RFC.`3986`.URI
+        public var source: WordPress.Address
 
-        public init(width: Cardinal?, height: Cardinal?, source: IETF.RFC.`3986`.URI) {
+        public init(width: Cardinal?, height: Cardinal?, source: WordPress.Address) {
             self.width = width
             self.height = height
             self.source = source
@@ -20,22 +18,22 @@ extension WordPress.Media {
 
 extension WordPress.Media.Size: JSON.Coded {
     public static var coder:
-        Map<(Cardinal?, Cardinal?, IETF.RFC.`3986`.URI), Self, JSON.Error>.Coder<
+        Map<(Cardinal?, Cardinal?, WordPress.Address), Self, JSON.Error>.Coder<
             JSON.Object<
                 Map<JSON, Cardinal?, JSON.Error>.Coder<JSON.Codec>,
                 Map<JSON, Cardinal?, JSON.Error>.Coder<JSON.Codec>,
-                IETF.RFC.`3986`.URI.Codec
+                WordPress.Address.Codec
             >
         >
     {
         let object = JSON.Object(
             JSON.Member("width", Self.length),
             JSON.Member("height", Self.length),
-            JSON.Member("source_url", IETF.RFC.`3986`.URI.coder)
+            JSON.Member("source_url", WordPress.Address.coder)
         )
         return Map.Coder(
             upstream: object,
-            forward: { (fields: consuming (Cardinal?, Cardinal?, IETF.RFC.`3986`.URI)) throws(JSON.Error) in
+            forward: { (fields: consuming (Cardinal?, Cardinal?, WordPress.Address)) throws(JSON.Error) in
                 Self(width: fields.0, height: fields.1, source: fields.2)
             },
             backward: { (size: borrowing Self) throws(JSON.Error) in (size.width, size.height, size.source) }
