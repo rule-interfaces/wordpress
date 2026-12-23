@@ -29,8 +29,8 @@
                         if tag.name == element.name, !tag.selfClosing {
                             skipped = (element.name, element.depth + 1, element.widget, element.icon, element.box)
                         }
-                        if element.icon, let widget = element.widget, tag.name == "path", widgets[widget].icon?.outline.isEmpty == true, let outline = tag[attribute: "d"] {
-                            widgets[widget].icon = WordPress.Elementor.Icon(name: widgets[widget].icon?.name ?? "", box: element.box, outline: outline)
+                        if element.icon, let widget = element.widget, let icon = widgets[widget].icon, icon.outline.isEmpty || icon.name == Self.stroked, let outline = Self.outline(of: tag) {
+                            widgets[widget].icon = WordPress.Elementor.Icon(name: icon.name, box: element.box, outline: icon.outline + outline)
                         }
                     }
                     continue
@@ -74,10 +74,28 @@
             }
         }
 
+        static let stroked = "stroked"
+
+        static func outline(of tag: WHATWG.HTML.Token.Tag) -> String? {
+            func number(_ name: String) -> Double { tag[attribute: name].flatMap { Double($0) } ?? 0 }
+            switch tag.name {
+            case "path": return tag[attribute: "d"]
+
+            case "line": return "M\(number("x1")) \(number("y1"))L\(number("x2")) \(number("y2"))"
+
+            case "circle":
+                let radius = number("r")
+                return "M\(number("cx") - radius) \(number("cy"))a\(radius) \(radius) 0 1 0 \(2 * radius) 0a\(radius) \(radius) 0 1 0 \(-2 * radius) 0"
+
+            default: return nil
+            }
+        }
+
         static func icon(_ tag: WHATWG.HTML.Token.Tag, first: Bool) -> WordPress.Elementor.Icon? {
             guard first, tag.name == "svg" else { return nil }
             let name = WordPress.Elementor.Fragment.names(of: tag).first { $0.hasPrefix("e-fa") } ?? ""
             guard let box = tag[attribute: "viewBox"] ?? tag[attribute: "viewbox"] else { return nil }
+            if tag[attribute: "fill"] == "none" { return WordPress.Elementor.Icon(name: stroked, box: box, outline: "") }
             return WordPress.Elementor.Icon(name: String(name.dropFirst("e-".count)), box: box, outline: "")
         }
     }

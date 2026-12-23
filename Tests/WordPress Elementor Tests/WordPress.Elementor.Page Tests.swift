@@ -31,5 +31,16 @@
             #expect(page.widgets[1].icon == WordPress.Elementor.Icon(name: "fas-globe", box: "0 0 496 512", outline: "M1 2z"))
             #expect(page.widgets[2].content.text == "Los")
         }
+
+        @Test func `an icon drawn with strokes keeps its circles and lines as one outline`() {
+            let page = WordPress.Elementor.Page(
+                """
+                <div data-elementor-type="wp-page"><div data-id="a" data-widget_type="icon.default">
+                <svg fill="none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1 2 4 2"></path><line x1="9" x2="9.5" y1="9" y2="9"></line></svg>
+                </div></div>
+                """
+            )
+            #expect(page.widgets[0].icon?.outline == "M2.0 12.0a10.0 10.0 0 1 0 20.0 0a10.0 10.0 0 1 0 -20.0 0M8 14s1 2 4 2M9.0 9.0L9.5 9.0")
+        }
     }
 #endif
