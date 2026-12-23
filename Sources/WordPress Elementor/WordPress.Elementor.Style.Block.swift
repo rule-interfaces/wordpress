@@ -25,7 +25,7 @@
         }
 
         static func all(in css: [UInt8]) -> [Self] {
-            blocks(in: uncommented(css)[...], minimum: nil, maximum: nil)
+            blocks(in: ArraySlice(uncommented(css)), minimum: nil, maximum: nil)
         }
 
         static func blocks(in css: ArraySlice<UInt8>, minimum: Int?, maximum: Int?) -> [Self] {

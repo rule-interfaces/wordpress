@@ -29,5 +29,13 @@
             #expect(style.resolved("var(--none, rgb(1, 2, 3)) solid") == "rgb(1, 2, 3) solid")
             #expect(style.rules[3].declarations == [WordPress.Elementor.Style.Declaration(name: "width", value: "50%")])
         }
+
+        @Test func `two style sheets give the rules of both in order, and the later value of a variable`() {
+            let kit = WordPress.Elementor.Style(".elementor-kit-5{--gap:4px;--ink:#000}.elementor-element-0ab{color:red}")
+            let post = WordPress.Elementor.Style(".elementor-kit-7{--gap:8px}.elementor-element-1cd{color:blue}")
+            let both = kit + post
+            #expect(both.variables == ["--gap": "8px", "--ink": "#000"])
+            #expect(both.rules.map(\.element) == ["0ab", "1cd"])
+        }
     }
 #endif
