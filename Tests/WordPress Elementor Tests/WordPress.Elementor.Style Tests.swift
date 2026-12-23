@@ -30,6 +30,12 @@
             #expect(style.rules[3].declarations == [WordPress.Elementor.Style.Declaration(name: "width", value: "50%")])
         }
 
+        @Test func `the rule of a whole page is found by the page's number`() {
+            let style = WordPress.Elementor.Style("body.elementor-page-12:not(.x), body.elementor-page-12 > .layer{background-color:#EEE}")
+            #expect(style.rules.map(\.element) == ["page-12", "page-12"])
+            #expect(style.rules.map(\.part) == [":not(.x)", "> .layer"])
+        }
+
         @Test func `two style sheets give the rules of both in order, and the later value of a variable`() {
             let kit = WordPress.Elementor.Style(".elementor-kit-5{--gap:4px;--ink:#000}.elementor-element-0ab{color:red}")
             let post = WordPress.Elementor.Style(".elementor-kit-7{--gap:8px}.elementor-element-1cd{color:blue}")

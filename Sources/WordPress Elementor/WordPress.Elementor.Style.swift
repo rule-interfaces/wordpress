@@ -58,10 +58,13 @@
         }
 
         static func element(in selector: String) -> (element: String, part: String)? {
-            let mark = ".elementor-element-"
-            guard let range = selector.ranges(of: mark).last else { return nil }
-            let element = selector[range.upperBound...].prefix { $0.isLetter || $0.isNumber }
-            return (String(element), selector[element.endIndex...].trimming(while: \.isWhitespace))
+            let page = "page-"
+            for (mark, kind) in [(".elementor-element-", ""), (".elementor-page-", page)] {
+                guard let range = selector.ranges(of: mark).last else { continue }
+                let element = selector[range.upperBound...].prefix { $0.isLetter || $0.isNumber }
+                return (kind + element, selector[element.endIndex...].trimming(while: \.isWhitespace))
+            }
+            return nil
         }
     }
 
