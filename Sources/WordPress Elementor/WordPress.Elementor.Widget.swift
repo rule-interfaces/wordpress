@@ -11,15 +11,35 @@
             public let document: String
             public let settings: JSON
             public let hidden: Set<WordPress.Elementor.Screen>
+            public let container: Int?
+            public let anchor: String?
+            public let names: [String]
+            public var icon: WordPress.Elementor.Icon?
             public var cards: Set<String>
             public var content: Fragment
 
-            public init(id: String, type: String, document: String, settings: JSON = .null, hidden: Set<WordPress.Elementor.Screen> = [], cards: Set<String> = [], content: Fragment = Fragment()) {
+            public init(
+                id: String,
+                type: String,
+                document: String,
+                settings: JSON = .null,
+                hidden: Set<WordPress.Elementor.Screen> = [],
+                container: Int? = nil,
+                anchor: String? = nil,
+                names: [String] = [],
+                icon: WordPress.Elementor.Icon? = nil,
+                cards: Set<String> = [],
+                content: Fragment = Fragment()
+            ) {
                 self.id = id
                 self.type = type
                 self.document = document
                 self.settings = settings
                 self.hidden = hidden
+                self.container = container
+                self.anchor = anchor
+                self.names = names
+                self.icon = icon
                 self.cards = cards
                 self.content = content
             }
@@ -27,52 +47,9 @@
     }
 
     extension WordPress.Elementor.Widget {
-        public static func all(in html: String) -> [Self] {
-            var widgets: [Self] = []
-            var open: [Element] = []
-            var skipped: (name: String, depth: Int)?
-            for token in WHATWG.HTML.Tokenizer(html) {
-                if let element = skipped {
-                    if case .end(let tag) = token, tag.name == element.name {
-                        skipped = element.depth == 0 ? nil : (element.name, element.depth - 1)
-                    } else if case .start(let tag) = token, tag.name == element.name {
-                        skipped = (element.name, element.depth + 1)
-                    }
-                    continue
-                }
-                switch token {
-                case .start(let tag):
-                    if ["script", "style", "noscript", "template", "svg"].contains(tag.name) {
-                        if !tag.selfClosing { skipped = (tag.name, 0) }
-                        continue
-                    }
-                    let element = Element(tag, in: open.last, next: widgets.count)
-                    if let widget = element.widget, widget == widgets.count, let type = tag[attribute: "data-widget_type"] {
-                        widgets.append(Self(tag, type: type, document: element.document, hidden: element.hidden))
-                    } else if let widget = element.widget {
-                        widgets[widget].content.tokens.append(token)
-                    }
-                    if let holder = element.holder {
-                        for name in WordPress.Elementor.Fragment.names(of: tag) where name.hasPrefix("type-") {
-                            widgets[holder].cards.insert(String(name.dropFirst("type-".count)))
-                        }
-                    }
-                    if !WordPress.Elementor.Fragment.void(tag) { open.append(element) }
+        public static func all(in html: String) -> [Self] { WordPress.Elementor.Page(html).widgets }
 
-                case .end(let tag):
-                    guard let index = open.lastIndex(where: { $0.name == tag.name }) else { continue }
-                    let widget = open[index].widget
-                    open.removeSubrange(index...)
-                    if let widget, open.last?.widget == widget { widgets[widget].content.tokens.append(token) }
-
-                case .text, .comment, .doctype, .instruction:
-                    if let widget = open.last?.widget { widgets[widget].content.tokens.append(token) }
-                }
-            }
-            return widgets
-        }
-
-        init(_ tag: WHATWG.HTML.Token.Tag, type: String, document: String, hidden: Set<WordPress.Elementor.Screen>) {
+        init(_ tag: WHATWG.HTML.Token.Tag, type: String, in element: Element) {
             let settings: JSON
             do throws(JSON.Error) {
                 settings = try JSON.parse(tag[attribute: "data-settings"] ?? "null")
@@ -82,9 +59,12 @@
             self.init(
                 id: tag[attribute: "data-id"] ?? "",
                 type: String(type.prefix { $0 != "." }),
-                document: document,
+                document: element.document,
                 settings: settings,
-                hidden: hidden
+                hidden: element.hidden,
+                container: element.container,
+                anchor: tag[attribute: "id"],
+                names: WordPress.Elementor.Fragment.names(of: tag).map(String.init)
             )
         }
     }
