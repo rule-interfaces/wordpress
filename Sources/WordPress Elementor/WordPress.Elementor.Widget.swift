@@ -1,5 +1,6 @@
 #if Elementor
     public import JSON
+    public import Ordinal
     import WHATWG_HTML
     import WHATWG_HTML_Tokenizer
     public import WordPress
@@ -11,7 +12,7 @@
             public let document: String
             public let settings: JSON
             public let hidden: Set<WordPress.Elementor.Screen>
-            public let container: Int?
+            public let container: Ordinal?
             public let anchor: String?
             public let names: [String]
             public var icon: WordPress.Elementor.Icon?
@@ -24,7 +25,7 @@
                 document: String,
                 settings: JSON = .null,
                 hidden: Set<WordPress.Elementor.Screen> = [],
-                container: Int? = nil,
+                container: Ordinal? = nil,
                 anchor: String? = nil,
                 names: [String] = [],
                 icon: WordPress.Elementor.Icon? = nil,

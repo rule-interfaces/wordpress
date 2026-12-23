@@ -1,4 +1,5 @@
 #if Elementor
+    internal import Ordinal
     internal import WHATWG_HTML
     internal import WHATWG_HTML_Tokenizer
     public import WordPress
@@ -43,10 +44,10 @@
                         if !tag.selfClosing { skipped = (tag.name, 0, widget, icon != nil, icon?.box ?? "") }
                         continue
                     }
-                    let element = WordPress.Elementor.Widget.Element(tag, in: open.last, next: widgets.count, container: containers.count)
-                    if let container = element.container, container == containers.count {
+                    let element = WordPress.Elementor.Widget.Element(tag, in: open.last, next: widgets.count, container: Ordinal(UInt(containers.count)))
+                    if let container = element.container, container == Ordinal(UInt(containers.count)) {
                         containers.append(
-                            WordPress.Elementor.Container(tag, document: element.document, parent: open.last?.container, place: widgets.count, hidden: element.hidden)
+                            WordPress.Elementor.Container(tag, document: element.document, parent: open.last?.container, place: Ordinal(UInt(widgets.count)), hidden: element.hidden)
                         )
                     }
                     if let widget = element.widget, widget == widgets.count, let type = tag[attribute: "data-widget_type"] {
@@ -82,7 +83,7 @@
     }
 
     extension WordPress.Elementor.Container {
-        init(_ tag: WHATWG.HTML.Token.Tag, document: String, parent: Int?, place: Int, hidden: Set<WordPress.Elementor.Screen>) {
+        init(_ tag: WHATWG.HTML.Token.Tag, document: String, parent: Ordinal?, place: Ordinal, hidden: Set<WordPress.Elementor.Screen>) {
             self.init(
                 id: tag[attribute: "data-id"] ?? "",
                 document: document,

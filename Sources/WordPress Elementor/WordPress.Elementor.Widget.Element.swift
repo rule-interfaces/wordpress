@@ -1,4 +1,5 @@
 #if Elementor
+    import Ordinal
     import WHATWG_HTML
     import WHATWG_HTML_Tokenizer
     import WordPress
@@ -9,13 +10,13 @@
             let document: String
             let widget: Int?
             let holder: Int?
-            let container: Int?
+            let container: Ordinal?
             let hidden: Set<WordPress.Elementor.Screen>
         }
     }
 
     extension WordPress.Elementor.Widget.Element {
-        init(_ tag: WHATWG.HTML.Token.Tag, in parent: Self?, next: Int, container: Int) {
+        init(_ tag: WHATWG.HTML.Token.Tag, in parent: Self?, next: Int, container: Ordinal) {
             let document = tag[attribute: "data-elementor-type"]
             let starts = tag[attribute: "data-widget_type"] != nil
             let classes = WordPress.Elementor.Fragment.names(of: tag)

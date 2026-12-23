@@ -1,12 +1,13 @@
 #if Elementor
+    import Cardinal
     import WordPress
 
     extension WordPress.Elementor.Style {
         struct Block {
             let prelude: ArraySlice<UInt8>
             let body: ArraySlice<UInt8>
-            let minimum: Int?
-            let maximum: Int?
+            let minimum: Cardinal?
+            let maximum: Cardinal?
         }
     }
 
@@ -28,7 +29,7 @@
             blocks(in: ArraySlice(uncommented(css)), minimum: nil, maximum: nil)
         }
 
-        static func blocks(in css: ArraySlice<UInt8>, minimum: Int?, maximum: Int?) -> [Self] {
+        static func blocks(in css: ArraySlice<UInt8>, minimum: Cardinal?, maximum: Cardinal?) -> [Self] {
             var blocks: [Self] = []
             var start = css.startIndex
             while let open = first([UInt8(ascii: "{"), UInt8(ascii: ";")], in: css[start...]) {
@@ -50,9 +51,9 @@
             return blocks
         }
 
-        static func width(_ name: String, in query: String) -> Int? {
+        static func width(_ name: String, in query: String) -> Cardinal? {
             guard let range = query.firstRange(of: name) else { return nil }
-            return Int(query[range.upperBound...].drop { !$0.isNumber }.prefix { $0.isNumber })
+            return Cardinal(String(query[range.upperBound...].drop { !$0.isNumber }.prefix { $0.isNumber }))
         }
 
         static func text(_ bytes: ArraySlice<UInt8>) -> String {

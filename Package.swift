@@ -34,6 +34,7 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax"]),
         .package(url: "https://github.com/rule-codes/operation", branch: "main", traits: [.defaults, "Walk"]),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-8601", branch: "main"),
         .package(url: "https://github.com/rule-codes/ietf-rfc-3986", branch: "main"),
@@ -79,6 +80,8 @@ let package = Package(
             name: "WordPress Elementor",
             dependencies: [
                 .target(name: "WordPress"),
+                .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Elementor"])),
+                .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Elementor"])),
                 .product(name: "JSON", package: "json", condition: .when(traits: ["Elementor"])),
                 .product(name: "WHATWG HTML", package: "whatwg-html", condition: .when(traits: ["Elementor"])),
                 .product(name: "WHATWG HTML Tokenizer", package: "whatwg-html", condition: .when(traits: ["Elementor"])),
