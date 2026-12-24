@@ -1,7 +1,7 @@
 import Cardinal
 import Coder_Macros
 import IETF_RFC_3986
-import ISO_8601
+import ISO_8601_1
 public import JSON
 import JSON_IETF_RFC_3986
 import JSON_ISO_8601
@@ -13,8 +13,8 @@ extension WordPress {
         public var id: Cardinal
         public var link: IETF.RFC.`3986`.URI
         public var title: WordPress.Rendered
-        @Named("modified_gmt") public var modified: ISO.`8601`.DateTime
-        @Named("date_gmt") public var published: ISO.`8601`.DateTime?
+        @Named("modified_gmt") public var modified: ISO.`8601`.`1`.DateTime
+        @Named("date_gmt") public var published: ISO.`8601`.`1`.DateTime?
         public var excerpt: WordPress.Rendered
         public var content: WordPress.Rendered?
         public var slug: String?
@@ -26,8 +26,8 @@ extension WordPress {
             id: Cardinal,
             link: IETF.RFC.`3986`.URI,
             title: WordPress.Rendered,
-            modified: ISO.`8601`.DateTime,
-            published: ISO.`8601`.DateTime? = nil,
+            modified: ISO.`8601`.`1`.DateTime,
+            published: ISO.`8601`.`1`.DateTime? = nil,
             excerpt: WordPress.Rendered,
             content: WordPress.Rendered? = nil,
             slug: String? = nil,

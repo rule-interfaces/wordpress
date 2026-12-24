@@ -5,7 +5,7 @@ import HTTP_Router
 import HTTP_Router_Interface
 import IETF_RFC_3986
 import IETF_RFC_9110
-import ISO_8601
+import ISO_8601_1
 import Interface
 import Operation
 import Operation_Walk
@@ -69,7 +69,7 @@ extension WordPress.API.Test.Unit {
             id: Cardinal(id),
             link: try IETF.RFC.`3986`.URI("https://example.org/?p=\(id)"),
             title: WordPress.Rendered(html: "Entry \(id)"),
-            modified: try ISO.`8601`.DateTime(year: 2026, month: 12, day: 17, hour: 17, minute: 57, second: 15),
+            modified: try ISO.`8601`.`1`.DateTime(year: 2026, month: 12, day: 17, hour: 17, minute: 57, second: 15),
             excerpt: "<p>Entry.</p>",
             content: content
         )
@@ -112,8 +112,8 @@ extension WordPress.API.Test.Unit {
         #expect(first.title.html == "A first walk")
         #expect(first.excerpt.html == "<p>We walked.</p>\n")
         #expect(first.content?.html == "<p>We walked to the lake.</p>\n")
-        #expect(first.modified == (try ISO.`8601`.DateTime(year: 2026, month: 12, day: 18, hour: 8, minute: 1, second: 2)))
-        #expect(first.published == (try ISO.`8601`.DateTime(year: 2026, month: 12, day: 17, hour: 17, minute: 57, second: 15)))
+        #expect(first.modified == (try ISO.`8601`.`1`.DateTime(year: 2026, month: 12, day: 18, hour: 8, minute: 1, second: 2)))
+        #expect(first.published == (try ISO.`8601`.`1`.DateTime(year: 2026, month: 12, day: 17, hour: 17, minute: 57, second: 15)))
         #expect(list.entries.last?.title.html == "Rain &amp; tea")
         #expect(list.next(after: .init(kind: .posts)) == nil)
     }
