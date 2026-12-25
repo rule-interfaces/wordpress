@@ -1,4 +1,5 @@
 #if Elementor
+    import Product_Macro
     public import JSON
     public import Ordinal
     import WHATWG_HTML
@@ -6,44 +7,19 @@
     public import WordPress
 
     extension WordPress.Elementor {
+        @Memberwise
         public struct Widget: Hashable, Sendable {
             public let id: String
             public let type: String
             public let document: String
-            public let settings: JSON
-            public let hidden: Set<WordPress.Elementor.Screen>
-            public let container: Ordinal?
-            public let anchor: String?
-            public let names: [String]
+            @Default(JSON.null) public let settings: JSON
+            @Default([]) public let hidden: Set<WordPress.Elementor.Screen>
+            @Default(nil) public let container: Ordinal?
+            @Default(nil) public let anchor: String?
+            @Default([]) public let names: [String]
             public var icon: WordPress.Elementor.Icon?
-            public var cards: Set<String>
-            public var content: Fragment
-
-            public init(
-                id: String,
-                type: String,
-                document: String,
-                settings: JSON = .null,
-                hidden: Set<WordPress.Elementor.Screen> = [],
-                container: Ordinal? = nil,
-                anchor: String? = nil,
-                names: [String] = [],
-                icon: WordPress.Elementor.Icon? = nil,
-                cards: Set<String> = [],
-                content: Fragment = Fragment()
-            ) {
-                self.id = id
-                self.type = type
-                self.document = document
-                self.settings = settings
-                self.hidden = hidden
-                self.container = container
-                self.anchor = anchor
-                self.names = names
-                self.icon = icon
-                self.cards = cards
-                self.content = content
-            }
+            public var cards: Set<String> = []
+            public var content: Fragment = Fragment()
         }
     }
 

@@ -22,6 +22,7 @@ let package = Package(
         .trait(name: "Elementor", description: "WordPress Elementor: the widgets of a page built with Elementor, over whatwg-html"),
     ],
     dependencies: [
+        .package(url: "https://github.com/rule-codes/product", branch: "main", traits: ["Macro"]),
         .package(url: "https://github.com/rule-codes/interface", branch: "main"),
         .package(url: "https://github.com/rule-codes/http", branch: "main"),
         .package(url: "https://github.com/rule-codes/http-router", branch: "main", traits: ["Interface", "JSON", "Either"]),
@@ -45,6 +46,7 @@ let package = Package(
         .target(
             name: "WordPress",
             dependencies: [
+                .product(name: "Product Macro", package: "product"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "HTTP", package: "http"),
                 .product(name: "HTTP Router", package: "http-router"),
@@ -79,6 +81,7 @@ let package = Package(
         .target(
             name: "WordPress Elementor",
             dependencies: [
+                .product(name: "Product Macro", package: "product", condition: .when(traits: ["Elementor"])),
                 .target(name: "WordPress"),
                 .product(name: "Cardinal", package: "cardinal", condition: .when(traits: ["Elementor"])),
                 .product(name: "Ordinal", package: "ordinal", condition: .when(traits: ["Elementor"])),
