@@ -1,1 +1,1 @@
-@frozen public enum WordPress {}
+public enum WordPress {}

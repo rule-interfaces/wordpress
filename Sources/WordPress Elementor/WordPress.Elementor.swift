@@ -2,6 +2,6 @@
     public import WordPress
 
     extension WordPress {
-        @frozen public enum Elementor {}
+        public enum Elementor {}
     }
 #endif

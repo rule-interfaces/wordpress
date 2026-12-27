@@ -1,7 +1,6 @@
 public import WordPress
 
 extension WordPress.API {
-    @frozen
     public enum Laws {}
 }
 
