@@ -49,7 +49,7 @@ extension WordPress.Media.Size: JSON.Coded {
                 default: return try Cardinal(json: json)
                 }
             },
-            from: { (length: borrowing Cardinal?) throws(JSON.Error) -> JSON in length.map(\.json) ?? .null }
+            from: { (length: borrowing Cardinal?) throws(JSON.Error) -> JSON in try length?.json ?? .null }
         )
     }
 }
