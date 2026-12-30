@@ -4,15 +4,39 @@ Use this package when a program reads the entries of a WordPress site through th
 
 Class: composition.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
 - `.package(url: "https://github.com/rule-interfaces/wordpress", branch: "main")`
 - `.product(name: "WordPress", package: "wordpress")`
-- `.product(name: "WordPress HTTP Client", package: "wordpress")`
+- `.product(name: "WordPress HTTP Client", package: "wordpress")`, which needs `traits: ["HTTPClient"]` on the `.package` line
 - `.product(name: "WordPress Elementor", package: "wordpress")`, which needs `traits: ["Elementor"]` on the `.package` line
 - `.product(name: "WordPress Test Support", package: "wordpress")`
+
+Module `Async` here has the same name as the one of vapor/core; to use both, write:
+
+`.product(name: "Async", package: "core", moduleAliases: ["Async": "VaporAsync"])`
+
+Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
+
+`.product(name: "Either", package: "swift-prelude", moduleAliases: ["Either": "PointFreeEither"])`
+
+Module `HTTP` here has the same name as the one of Zewo/zewo, and no alias is known to build both into one app.
+
+Module `Path` here has the same name as the one of mxcl/path.swift; to use both, write:
+
+`.product(name: "Path", package: "path.swift", moduleAliases: ["Path": "MXPath"])`
+
+Module `Path` here has the same name as the one of mxcl/swift-sh, and no alias is known to build both into one app.
+
+Module `Storage` here has the same name as the one of supabase/supabase-swift; to use both, write:
+
+`.product(name: "Storage", package: "supabase-swift", moduleAliases: ["Storage": "SupabaseStorage"])`
+
+Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; to use both, write:
+
+`.product(name: "Tagged", package: "swift-tagged", moduleAliases: ["Tagged": "PointFreeTagged"])`
 
 ## Products
 
@@ -100,7 +124,7 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### `WordPress.API`
 
-- `entries(_:)`: `GET /`
+- `entries(_:)`: `GET`, route not read
 
 ## Laws
 
