@@ -1,11 +1,12 @@
 import JSON
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WordPress
 
 extension WordPress.Localized {
     @Suite
     struct Test {
-        @Suite(.timeLimit(.minutes(1)))
+        @Suite(.hang)
         struct Unit {}
     }
 }

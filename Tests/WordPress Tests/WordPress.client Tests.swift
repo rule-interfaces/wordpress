@@ -7,6 +7,7 @@
     import IETF_RFC_3986
     import IETF_RFC_9110
     import Synchronization
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import WordPress
     import WordPress_HTTP_Client
@@ -14,7 +15,7 @@
     extension WordPress.Entry.Page {
         @Suite
         struct Test {
-            @Suite(.timeLimit(.minutes(1)))
+            @Suite(.hang)
             struct Integration {}
         }
     }

@@ -1,10 +1,11 @@
 #if Elementor
     import JSON
+    import Standard_Library_Extensions_Test_Support
     import Testing
     import WordPress
     import WordPress_Elementor
 
-    @Suite(.timeLimit(.minutes(1)))
+    @Suite(.hang)
     struct `WordPress.Elementor.Widget Tests` {
         static let page = """
             <header data-elementor-type="header"><div data-id="a" data-widget_type="heading.default"><h2>Menu</h2></div></header>

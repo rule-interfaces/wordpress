@@ -1,8 +1,9 @@
 import JSON
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WordPress
 
-@Suite(.timeLimit(.minutes(1)))
+@Suite(.hang)
 struct `WordPress.Media Tests` {
     @Test func `an upload is read with its sizes, and a file that is no image without them`() throws {
         let image = try JSON.parse(

@@ -9,6 +9,7 @@ import ISO_8601_1
 import Interface
 import Operation
 import Operation_Walk
+import Standard_Library_Extensions_Test_Support
 import Testing
 import WordPress
 import WordPress_Test_Support
@@ -16,10 +17,10 @@ import WordPress_Test_Support
 extension WordPress.API {
     @Suite
     struct Test {
-        @Suite(.timeLimit(.minutes(1)))
+        @Suite(.hang)
         struct Unit {}
 
-        @Suite(.timeLimit(.minutes(1)))
+        @Suite(.hang)
         struct Integration {}
     }
 }
