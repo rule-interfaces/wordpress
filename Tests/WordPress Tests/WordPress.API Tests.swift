@@ -61,7 +61,7 @@ extension WordPress.API.Test.Unit {
         var response = HTTP.Router.Response(status: .ok)
         response.headers.append(IETF.RFC.`9110`.Field(name: .init(unchecked: "X-WP-Total"), value: .init(unchecked: total)))
         response.headers.append(IETF.RFC.`9110`.Field(name: .init(unchecked: "X-WP-TotalPages"), value: .init(unchecked: pages)))
-        response.content = Array(body.utf8).map(Byte.init(bitPattern:))
+        response.content = [Byte](utf8: body)
         return response
     }
 
